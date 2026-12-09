@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Artelho Guimarães | Neurologista em Rio Verde – GO",
+  "description": "Neurologista em Rio Verde com graduação pela UniRV, residência médica e fellowship pela UNICAMP. Atuação em Parkinson, tremores, distonias, distúrbios do movimento e toxina botulínica terapêutica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

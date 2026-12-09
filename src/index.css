@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Helvetica Neue", Helvetica, "Plus Jakarta Sans", Arial, sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
+
+    --color-abyss: #0A1724;
+    --color-deep: #102231;
+    --color-institutional: #347DA5;
+    --color-luminous: #63B3DF;
+    --color-mist: #C5CFD8;
+    --color-ice: #EAF3F8;
+    --color-graphite: #35434F;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0A1724;
+    color: #EAF3F8;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+/* Liquid & Optical Glass Surfaces */
+.glass-optical {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(99, 179, 223, 0.04) 100%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(197, 207, 216, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 1px 0 0 0 rgba(99, 179, 223, 0.12),
+    0 20px 50px -15px rgba(5, 13, 21, 0.6);
+}
+
+.glass-optical-nav {
+  background: linear-gradient(135deg, rgba(10, 23, 36, 0.86) 0%, rgba(16, 34, 49, 0.78) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(197, 207, 216, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 16px 40px -14px rgba(5, 13, 21, 0.55);
+}
+
+.glass-optical-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(234, 243, 248, 0.72) 100%);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid rgba(52, 125, 165, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 18px 40px -16px rgba(16, 34, 49, 0.1);
+}
+
+/* Chromatic dispersion edge */
+.chromatic-edge {
+  position: relative;
+}
+.chromatic-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(99, 179, 223, 0.45),
+    rgba(255, 255, 255, 0.18) 35%,
+    rgba(52, 125, 165, 0.15) 68%,
+    rgba(197, 207, 216, 0.4)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Creative Hero Photo Organic Masking */
+.hero-portrait-mask {
+  -webkit-mask-image:
+    radial-gradient(ellipse 88% 88% at 54% 44%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 98%),
+    linear-gradient(to top, transparent 0%, #000 18%, #000 92%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 88% 88% at 54% 44%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 98%),
+    linear-gradient(to top, transparent 0%, #000 18%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (max-width: 1023px) {
+  .hero-portrait-mask {
+    -webkit-mask-image:
+      linear-gradient(to top, transparent 0%, #000 22%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image:
+      linear-gradient(to top, transparent 0%, #000 22%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
